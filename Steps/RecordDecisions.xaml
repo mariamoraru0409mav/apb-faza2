@@ -43,7 +43,7 @@ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
       <AssemblyReference>UiPath.System.Activities</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Pasul 6: o decizie pe articol (C-R12, C-R13)" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Pasul 6: o decizie pe articol (CR-2, C-R12, C-R13)" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="njl:JArray" Name="finalDecisions">
         <Variable.Default>
@@ -68,6 +68,7 @@ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
               <Variable x:TypeArguments="njl:JToken" Name="final" />
               <Variable x:TypeArguments="x:Int32" Name="status" />
               <Variable x:TypeArguments="x:String" Name="responseBody" />
+              <Variable x:TypeArguments="x:Boolean" Name="heldForOrderValue" />
             </Sequence.Variables>
             <Assign DisplayName="po_number al comenzii furnizorului (doar ORDER_CREATED)" sap2010:WorkflowViewState.IdRef="Assign_1">
               <Assign.To>
@@ -81,7 +82,19 @@ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
                 </InArgument>
               </Assign.Value>
             </Assign>
-            <Assign DisplayName="Decizia finala; C-R12: fara comanda devine MANUAL_REVIEW PO_CREATION_FAILED" sap2010:WorkflowViewState.IdRef="Assign_2">
+            <Assign DisplayName="Comanda retinuta de CR-2 pentru furnizor?" sap2010:WorkflowViewState.IdRef="Assign_4">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:Boolean">
+                  <CSharpReference x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpReference`1_6">heldForOrderValue</CSharpReference>
+                </OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:Boolean">
+                  <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_16">decision.Value&lt;string&gt;("outcome") == "ORDER_CREATED" &amp;&amp; in_PurchaseOrders.Where(p =&gt; p.Value&lt;string&gt;("supplier_id") == decision.Value&lt;string&gt;("supplier_id")).Select(p =&gt; p.Value&lt;bool&gt;("held_for_order_value")).FirstOrDefault()</CSharpValue>
+                </InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="Decizia finala; CR-2 retine comanda, C-R12 marcheaza esecul 500" sap2010:WorkflowViewState.IdRef="Assign_2">
               <Assign.To>
                 <OutArgument x:TypeArguments="njl:JToken">
                   <CSharpReference x:TypeArguments="njl:JToken" sap2010:WorkflowViewState.IdRef="CSharpReference`1_2">final</CSharpReference>
@@ -89,7 +102,7 @@ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
               </Assign.To>
               <Assign.Value>
                 <InArgument x:TypeArguments="njl:JToken">
-                  <CSharpValue x:TypeArguments="njl:JToken" sap2010:WorkflowViewState.IdRef="CSharpValue`1_4">new JObject(new JProperty("sku", decision.Value&lt;string&gt;("sku")), new JProperty("outcome", decision.Value&lt;string&gt;("outcome") == "ORDER_CREATED" &amp;&amp; poNumber == null ? "MANUAL_REVIEW" : decision.Value&lt;string&gt;("outcome")), new JProperty("reason_codes", decision.Value&lt;string&gt;("outcome") == "ORDER_CREATED" &amp;&amp; poNumber == null ? new JArray("PO_CREATION_FAILED") : new JArray(decision["reason_codes"].Values&lt;string&gt;())), new JProperty("supplier_id", decision["supplier_id"].DeepClone()), new JProperty("quantity", decision["quantity"].DeepClone()), new JProperty("unit_price", decision["unit_price"].DeepClone()), new JProperty("currency", decision["currency"].DeepClone()), new JProperty("total_cost_ron", decision["total_cost_ron"].DeepClone()), new JProperty("po_number", poNumber))</CSharpValue>
+                  <CSharpValue x:TypeArguments="njl:JToken" sap2010:WorkflowViewState.IdRef="CSharpValue`1_4">new JObject(new JProperty("sku", decision.Value&lt;string&gt;("sku")), new JProperty("outcome", heldForOrderValue || (decision.Value&lt;string&gt;("outcome") == "ORDER_CREATED" &amp;&amp; poNumber == null) ? "MANUAL_REVIEW" : decision.Value&lt;string&gt;("outcome")), new JProperty("reason_codes", heldForOrderValue ? new JArray("ORDER_VALUE_REVIEW") : decision.Value&lt;string&gt;("outcome") == "ORDER_CREATED" &amp;&amp; poNumber == null ? new JArray("PO_CREATION_FAILED") : new JArray(decision["reason_codes"].Values&lt;string&gt;())), new JProperty("supplier_id", decision["supplier_id"].DeepClone()), new JProperty("quantity", decision["quantity"].DeepClone()), new JProperty("unit_price", decision["unit_price"].DeepClone()), new JProperty("currency", decision["currency"].DeepClone()), new JProperty("total_cost_ron", decision["total_cost_ron"].DeepClone()), new JProperty("po_number", poNumber))</CSharpValue>
                 </InArgument>
               </Assign.Value>
             </Assign>

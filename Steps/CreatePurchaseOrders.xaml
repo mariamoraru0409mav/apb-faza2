@@ -15,6 +15,7 @@ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <x:Property Name="in_Decisions" Type="InArgument(njl:JArray)" />
     <x:Property Name="in_BaseUrl" Type="InArgument(x:String)" />
     <x:Property Name="in_RunId" Type="InArgument(x:String)" />
+    <x:Property Name="in_Config" Type="InArgument(njl:JToken)" />
     <x:Property Name="out_PurchaseOrders" Type="OutArgument(njl:JArray)" />
   </x:Members>
   <TextExpression.NamespacesForImplementation>
@@ -43,7 +44,7 @@ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
       <AssemblyReference>UiPath.System.Activities</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Pasul 5: o comanda pe furnizor (C-R10, C-R12)" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Pasul 5: o comanda pe furnizor (C-R10, CR-2, C-R12)" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="njl:JArray" Name="purchaseOrders">
         <Variable.Default>
@@ -70,6 +71,9 @@ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
               <Variable x:TypeArguments="njl:JToken" Name="json" />
               <Variable x:TypeArguments="x:Boolean" Name="only500" />
               <Variable x:TypeArguments="x:String" Name="poNumber" />
+              <Variable x:TypeArguments="x:Decimal" Name="orderValueRon" />
+              <Variable x:TypeArguments="x:String" Name="maxOrderValueRon" />
+              <Variable x:TypeArguments="x:Boolean" Name="heldForOrderValue" />
             </Sequence.Variables>
             <Assign DisplayName="Corpul comenzii: liniile furnizorului, sortate dupa sku" sap2010:WorkflowViewState.IdRef="Assign_1">
               <Assign.To>
@@ -83,6 +87,73 @@ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
                 </InArgument>
               </Assign.Value>
             </Assign>
+            <Assign DisplayName="Valoarea comenzii: suma total_cost_ron rotunjite ale articolelor ORDER_CREATED" sap2010:WorkflowViewState.IdRef="Assign_6">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:Decimal">
+                  <CSharpReference x:TypeArguments="x:Decimal" sap2010:WorkflowViewState.IdRef="CSharpReference`1_11">orderValueRon</CSharpReference>
+                </OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:Decimal">
+                  <CSharpValue x:TypeArguments="x:Decimal" sap2010:WorkflowViewState.IdRef="CSharpValue`1_23">in_Decisions.Where(d =&gt; d.Value&lt;string&gt;("outcome") == "ORDER_CREATED" &amp;&amp; d.Value&lt;string&gt;("supplier_id") == supplierId).Sum(d =&gt; decimal.Parse(d.Value&lt;string&gt;("total_cost_ron"), CultureInfo.InvariantCulture))</CSharpValue>
+                </InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="Limita CR-2 lipsa sau null inseamna nicio limita" sap2010:WorkflowViewState.IdRef="Assign_7">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">
+                  <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_12">maxOrderValueRon</CSharpReference>
+                </OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">
+                  <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_24">in_Config.Value&lt;string&gt;("max_order_value_ron")</CSharpValue>
+                </InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="CR-2: retine comanda doar cand valoarea depaseste limita" sap2010:WorkflowViewState.IdRef="Assign_8">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:Boolean">
+                  <CSharpReference x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpReference`1_13">heldForOrderValue</CSharpReference>
+                </OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:Boolean">
+                  <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_25">maxOrderValueRon != null &amp;&amp; orderValueRon &gt; decimal.Parse(maxOrderValueRon, CultureInfo.InvariantCulture)</CSharpValue>
+                </InArgument>
+              </Assign.Value>
+            </Assign>
+            <If DisplayName="CR-2: valoarea comenzii peste limita?" sap2010:WorkflowViewState.IdRef="If_5">
+              <If.Condition>
+                <InArgument x:TypeArguments="x:Boolean">
+                  <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_26">heldForOrderValue</CSharpValue>
+                </InArgument>
+              </If.Condition>
+              <If.Then>
+                <Sequence DisplayName="Then: nu trimite comanda" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                  <Assign DisplayName="Fara po_number pentru ORDER_VALUE_REVIEW" sap2010:WorkflowViewState.IdRef="Assign_9">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">
+                        <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_14">poNumber</CSharpReference>
+                      </OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">
+                        <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_27">(string)null</CSharpValue>
+                      </InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <ui:LogMessage DisplayName="Log: comanda retinuta de limita CR-2" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Warn">
+                    <ui:LogMessage.Message>
+                      <InArgument x:TypeArguments="x:Object">
+                        <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_28">"CR-2: comanda pentru " + supplierId + " retinuta; valoare " + orderValueRon.ToString("0.00", CultureInfo.InvariantCulture) + " RON depaseste limita " + maxOrderValueRon + " RON. POST /purchase-orders nu a fost trimis."</CSharpValue>
+                      </InArgument>
+                    </ui:LogMessage.Message>
+                  </ui:LogMessage>
+                </Sequence>
+              </If.Then>
+              <If.Else>
+                <Sequence DisplayName="Else: valoarea acceptata, trimite comanda" sap2010:WorkflowViewState.IdRef="Sequence_11">
             <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="POST /purchase-orders, cheia {supplier_id}:po" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="HubRequest.xaml">
               <ui:InvokeWorkflowFile.Arguments>
                 <InArgument x:TypeArguments="x:String" x:Key="in_Method">POST</InArgument>
@@ -249,7 +320,10 @@ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
                 </Sequence>
               </If.Else>
             </If>
-            <uasa:AppendItemToList x:TypeArguments="njl:JToken" DisplayName="Retine po_number al furnizorului (null la C-R12)" sap2010:WorkflowViewState.IdRef="AppendItemToList`1_1">
+                </Sequence>
+              </If.Else>
+            </If>
+            <uasa:AppendItemToList x:TypeArguments="njl:JToken" DisplayName="Retine comanda sau comanda retinuta de CR-2" sap2010:WorkflowViewState.IdRef="AppendItemToList`1_1">
               <uasa:AppendItemToList.List>
                 <InArgument x:TypeArguments="scg:IList(njl:JToken)">
                   <CSharpValue x:TypeArguments="scg:IList(njl:JToken)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_20">purchaseOrders</CSharpValue>
@@ -257,7 +331,7 @@ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
               </uasa:AppendItemToList.List>
               <uasa:AppendItemToList.ItemToAppend>
                 <InArgument x:TypeArguments="njl:JToken">
-                  <CSharpValue x:TypeArguments="njl:JToken" sap2010:WorkflowViewState.IdRef="CSharpValue`1_21">new JObject(new JProperty("supplier_id", supplierId), new JProperty("po_number", poNumber))</CSharpValue>
+                  <CSharpValue x:TypeArguments="njl:JToken" sap2010:WorkflowViewState.IdRef="CSharpValue`1_21">new JObject(new JProperty("supplier_id", supplierId), new JProperty("po_number", poNumber), new JProperty("held_for_order_value", heldForOrderValue))</CSharpValue>
                 </InArgument>
               </uasa:AppendItemToList.ItemToAppend>
             </uasa:AppendItemToList>

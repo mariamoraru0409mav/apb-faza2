@@ -12,8 +12,8 @@ Robot clasic UiPath, cu reguli fixe, fără AI. Pornește de la șablonul `Sablo
 1. `GET /context` (`run_id`, `business_date`) și `GET /config`.
 2. `GET /items`, `/stock`, `/demand`, `/suppliers`, `/cost-centers`, `/fx-rates`, `/purchase-orders` (prin `Steps\HubGet.xaml`).
 3. și 4. `Steps\DecideItems.xaml`: fiecare articol, în ordinea canonică (criticitate A, B, C, apoi sku, comparat ordinal), primește o decizie în memorie (`Rules\DecideItem.xaml`). Ofertele (`GET /offers?sku=`) se citesc doar pentru articolele care se comandă. `spent` este un `Dictionary<string, decimal>` pe centru de cost, pornit de la 0.
-5. `Steps\CreatePurchaseOrders.xaml`: o comandă pe furnizor cu articole `ORDER_CREATED`, liniile sortate după sku, cheia `{supplier_id}:po`.
-6. `Steps\RecordDecisions.xaml`: o decizie pe articol, cheia `{sku}:decision`, cu `po_number` al comenzii furnizorului.
+5. `Steps\CreatePurchaseOrders.xaml`: o comandă pe furnizor cu articole `ORDER_CREATED`, liniile sortate după sku, cheia `{supplier_id}:po`. CR-2 reține comanda dacă suma `total_cost_ron` depășește `max_order_value_ron`.
+6. `Steps\RecordDecisions.xaml`: o decizie pe articol, cheia `{sku}:decision`, cu `po_number` al comenzii furnizorului sau `null` dacă CR-2 a reținut comanda.
 7. `Steps\SendNotifications.xaml`: `po_created` pe comandă creată, `replenishment_review` pe fiecare `MANUAL_REVIEW`, `stockout_risk` pe `MANUAL_REVIEW` cu criticitate A.
 8. `Steps\SendReport.xaml`: `POST /report`, cheia `report`, intrările în ordinea din `GET /items`.
 
@@ -30,13 +30,14 @@ Robot clasic UiPath, cu reguli fixe, fără AI. Pornește de la șablonul `Sablo
 | C-R07 alegerea ofertei | `Rules\R07_ChooseOffer.xaml` |
 | C-R08 scumpire mare | `Rules\R08_PriceIncrease.xaml` |
 | C-R09 buget | `Rules\R09_Budget.xaml`; `spent` în `Steps\DecideItems.xaml` |
-| C-R10, C-R12 comenzile | `Steps\CreatePurchaseOrders.xaml`; trecerea la `PO_CREATION_FAILED` în `Steps\RecordDecisions.xaml` |
+| C-R10, CR-2, C-R12 comenzile | `Steps\CreatePurchaseOrders.xaml`; `ORDER_VALUE_REVIEW` sau `PO_CREATION_FAILED` în `Steps\RecordDecisions.xaml` |
 | C-R13 deciziile | `Steps\RecordDecisions.xaml` |
 | C-R14 notificările | `Steps\SendNotifications.xaml` |
 
 ## Ipoteze și erori
 
 - Sume și cursuri: `decimal`, citite cu `CultureInfo.InvariantCulture`; `total_cost_ron` se rotunjește o singură dată, half-up (`MidpointRounding.AwayFromZero`), C-R08 se calculează exact, fără rotunjire. `unit_price` se trimite exact cum vine din treaptă.
+- CR-2: lipsa sau `null` pentru `max_order_value_ron` înseamnă fără limită. Se însumează `total_cost_ron` deja rotunjit pentru articolele `ORDER_CREATED` ale furnizorului; doar suma strict mai mare decât limită reține comanda (`>`), egalitatea permite POST. Grupul reținut nu trimite `POST /purchase-orders`; fiecare articol devine `MANUAL_REVIEW` cu singurul cod `ORDER_VALUE_REVIEW` și `po_number: null`. Bugetul `spent` nu se modifică.
 - Cursul EUR: cel din data de lucru sau din cea mai recentă zi anterioară (data de lucru poate fi în weekend).
 - C-R12 se aplică doar când toate cele 3 încercări au primit 500 (`out_Only500` din `HubRequest.xaml`; 429 nu contează). Un 503, un timeout sau orice alt eșec la `POST /purchase-orders` oprește robotul (comanda poate exista deja), la fel un 422 de validare (bug în C-R04/C-R05).
 - `POST /notifications` cu 500 la toate cele 3 încercări: notificarea se sare și se scrie în log (Warn); robotul continuă.

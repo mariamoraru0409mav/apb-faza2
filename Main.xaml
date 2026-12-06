@@ -332,7 +332,7 @@
         </OutArgument>
       </ui:InvokeWorkflowFile.Arguments>
     </ui:InvokeWorkflowFile>
-    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Pasul 5: comenzile (C-R10, C-R12)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_11" UnSafe="False" WorkflowFileName="Steps\CreatePurchaseOrders.xaml">
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Pasul 5: comenzile (C-R10, CR-2, C-R12)" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_11" UnSafe="False" WorkflowFileName="Steps\CreatePurchaseOrders.xaml">
       <ui:InvokeWorkflowFile.Arguments>
         <InArgument x:TypeArguments="njl:JArray" x:Key="in_Decisions">
           <CSharpValue x:TypeArguments="njl:JArray" sap2010:WorkflowViewState.IdRef="CSharpValue`1_38">decisions</CSharpValue>
@@ -342,6 +342,9 @@
         </InArgument>
         <InArgument x:TypeArguments="x:String" x:Key="in_RunId">
           <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_40">runId</CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="njl:JToken" x:Key="in_Config">
+          <CSharpValue x:TypeArguments="njl:JToken" sap2010:WorkflowViewState.IdRef="CSharpValue`1_54">config</CSharpValue>
         </InArgument>
         <OutArgument x:TypeArguments="njl:JArray" x:Key="out_PurchaseOrders">
           <CSharpReference x:TypeArguments="njl:JArray" sap2010:WorkflowViewState.IdRef="CSharpReference`1_19">createdOrders</CSharpReference>
