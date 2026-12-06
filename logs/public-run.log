@@ -1,0 +1,197 @@
+Run run_d915496ab4a232a3: project C, suite public, business date 2026-11-16, 12 scenario(s).
+BASE_URL = https://apb.majordom.tech/r/bNYgefRdKtLXa4eg30x1Rw
+$ /Users/stoicaeduard/.nvm/versions/node/v24.18.0/bin/uip rpa run --file-path Main.xaml --project-dir /Users/stoicaeduard/Documents/UiPath/apb-faza2 --input-arguments in_BaseUrl=https://apb.majordom.tech/r/bNYgefRdKtLXa4eg30x1Rw
+[Information] Validating Main.xaml and what it invokes (17 file(s) reachable from the target)...
+[Information] Building for execution...
+[Information] Starting execution...
+[Information] SablonFaza2CS execution started
+[Information] Pornesc pe https://apb.majordom.tech/r/bNYgefRdKtLXa4eg30x1Rw
+[Information] Data de lucru 2026-11-16 (Monday); context {"run_id":"run_d915496ab4a232a3","project":"C","suite":"public","business_date":"2026-11-16","spec_version":"1.2.1","status":"open"}
+[Information] Configuratia: {"currency":"RON","horizon_days":30,"price_increase_review_pct":"15.00","max_lead_time_days":{"A":7,"B":14,"C":30},"notification_recipients":{"PROCUREMENT_MANAGER":"achizitii@example.com","WAREHOUSE_MANAGER":"depozit@example.com"}}
+[Information] run_id run_d915496ab4a232a3: 44 articole, 24 furnizori, 12 centre de cost, 6 cursuri, 4 comenzi existente
+[Information] Decis SKU-202810 (A, CC-8291): ORDER_CREATED [] pozitie 5, punct 20, SUP-325914 x 95 la 1.50 RON = 142.50 RON
+[Information] Decis SKU-372810 (A, CC-5574): ORDER_CREATED [] pozitie 0, punct 2, SUP-967210 x 40 la 3.00 RON = 120.00 RON
+[Information] Decis SKU-412810 (A, CC-5549): MANUAL_REVIEW [PRICE_INCREASE_REVIEW] pozitie 5, punct 15, SUP-608710 x 45 la 11.60 RON = 522.00 RON
+[Information] Decis SKU-421612 (A, CC-8569): ORDER_CREATED [] pozitie 0, punct 1, SUP-666310 x 100 la 5.00 RON = 500.00 RON
+[Information] Decis SKU-450312 (A, CC-5500): ORDER_CREATED [] pozitie 8, punct 10, SUP-886610 x 52 la 2.00 RON = 104.00 RON
+[Information] Decis SKU-596910 (A, CC-2649): MANUAL_REVIEW [NO_ELIGIBLE_SUPPLIER] pozitie 0, punct 1; oferte: SUP-742710: termen 10 > 7 zile;
+[Information] Decis SKU-596911 (A, CC-2649): MANUAL_REVIEW [PRICE_INCREASE_REVIEW, BUDGET_EXCEEDED] pozitie 0, punct 1, SUP-742710 x 100 la 6.00 RON = 600.00 RON
+[Information] Decis SKU-596914 (A, CC-2649): NO_ACTION [ITEM_DISCONTINUED]
+[Information] Decis SKU-202811 (B, CC-8291): MANUAL_REVIEW [NO_ELIGIBLE_SUPPLIER] pozitie 5, punct 20; oferte: SUP-325912: cantitate 95 > max_qty 90;  | SUP-325913: oferta nu e valida la data de lucru;  | SUP-325914: termen 20 > 14 zile;
+[Information] Decis SKU-372811 (B, CC-5574): ORDER_CREATED [] pozitie 0, punct 2, SUP-967210 x 40 la 3.00 RON = 120.00 RON
+[Information] Decis SKU-372812 (B, CC-5574): ORDER_CREATED [] pozitie 0, punct 2, SUP-967211 x 40 la 3.00 RON = 120.00 RON
+[Information] Decis SKU-412811 (B, CC-5549): ORDER_CREATED [] pozitie 5, punct 15, SUP-608710 x 45 la 11.40 RON = 513.00 RON
+[Information] Decis SKU-412812 (B, CC-5549): MANUAL_REVIEW [PRICE_INCREASE_REVIEW] pozitie 5, punct 15, SUP-608711 x 45 la 1.8600 EUR = 416.41 RON
+[Information] Decis SKU-421611 (B, CC-8569): MANUAL_REVIEW [BUDGET_EXCEEDED] pozitie 0, punct 1, SUP-666310 x 100 la 6.00 RON = 600.00 RON
+[Information] Decis SKU-421613 (B, CC-8569): ORDER_CREATED [] pozitie 0, punct 1, SUP-666310 x 100 la 1.50 RON = 150.00 RON
+[Information] Decis SKU-450311 (B, CC-5500): ORDER_CREATED [] pozitie 8, punct 10, SUP-886610 x 52 la 2.00 RON = 104.00 RON
+[Information] Decis SKU-450314 (B, CC-5500): NO_ACTION [ABOVE_REORDER_POINT] pozitie 50, punct 10
+[Information] Decis SKU-473410 (B, CC-9307): NO_ACTION [ABOVE_REORDER_POINT] pozitie 110, punct 48
+[Information] Decis SKU-473411 (B, CC-9307): ORDER_CREATED [] pozitie 10, punct 48, SUP-310810 x 190 la 5.00 RON = 950.00 RON
+[Information] Decis SKU-473412 (B, CC-9307): ORDER_CREATED [] pozitie 40, punct 48, SUP-310810 x 160 la 5.00 RON = 800.00 RON
+[Information] Decis SKU-473413 (B, CC-9307): NO_ACTION [ABOVE_REORDER_POINT] pozitie 160, punct 48
+[Information] Decis SKU-486410 (B, CC-2172): ORDER_CREATED [] pozitie 20, punct 37, SUP-752611 x 100 la 2.0000 EUR = 995.00 RON
+[Information] Decis SKU-486411 (B, CC-2172): ORDER_CREATED [] pozitie 20, punct 37, SUP-752612 x 100 la 10.00 RON = 1000.00 RON
+[Information] Decis SKU-486412 (B, CC-2172): ORDER_CREATED [] pozitie 20, punct 37, SUP-752612 x 100 la 10.00 RON = 1000.00 RON
+[Information] Decis SKU-500710 (B, CC-7313): ORDER_CREATED [] pozitie 0, punct 10, SUP-467510 x 30 la 4.5 RON = 135.00 RON
+[Information] Decis SKU-500711 (B, CC-7313): ORDER_CREATED [] pozitie 3, punct 5, SUP-467510 x 17 la 2.25 RON = 38.25 RON
+[Information] Decis SKU-500712 (B, CC-7313): ORDER_CREATED [] pozitie -6, punct 2, SUP-467511 x 26 la 1.40 RON = 36.40 RON
+[Information] Decis SKU-500713 (B, CC-7313): MANUAL_REVIEW [NO_ELIGIBLE_SUPPLIER] pozitie 0, punct 1; oferte:
+[Information] Decis SKU-596912 (B, CC-2649): ORDER_CREATED [] pozitie 0, punct 1, SUP-742710 x 100 la 4.00 RON = 400.00 RON
+[Information] Decis SKU-838110 (B, CC-3141): ORDER_CREATED [] pozitie 0, punct 2, SUP-153610 x 60 la 2.00 RON = 120.00 RON
+[Warning] Reincercare 2/3 dupa status 503 (1 s): GET https://apb.majordom.tech/r/bNYgefRdKtLXa4eg30x1Rw/offers?sku=SKU-838111
+[Information] Decis SKU-838111 (B, CC-3141): ORDER_CREATED [] pozitie 0, punct 2, SUP-153610 x 60 la 2.00 RON = 120.00 RON
+[Information] Decis SKU-838112 (B, CC-3141): MANUAL_REVIEW [NO_ELIGIBLE_SUPPLIER] pozitie 0, punct 2; oferte:
+[Information] Decis SKU-986110 (B, CC-9162): ORDER_CREATED [] pozitie 15, punct 20, SUP-587310 x 108 la 1.80 RON = 194.40 RON
+[Information] Decis SKU-986111 (B, CC-9162): ORDER_CREATED [] pozitie 10, punct 20, SUP-587310 x 100 la 2.75 RON = 275.00 RON
+[Information] Decis SKU-986112 (B, CC-9162): ORDER_CREATED [] pozitie 4, punct 10, SUP-587311 x 36 la 1.2345 RON = 44.44 RON
+[Information] Decis SKU-987010 (B, CC-5898): ORDER_CREATED [] pozitie 25, punct 48, SUP-862010 x 180 la 5.00 RON = 900.00 RON
+[Information] Decis SKU-987011 (B, CC-5898): NO_ACTION [ABOVE_REORDER_POINT] pozitie 110, punct 48
+[Information] Decis SKU-987012 (B, CC-5898): NO_ACTION [ITEM_DISCONTINUED]
+[Information] Decis SKU-202812 (C, CC-8291): ORDER_CREATED [] pozitie 5, punct 20, SUP-325912 x 95 la 1.00 RON = 95.00 RON
+[Information] Decis SKU-412813 (C, CC-5549): ORDER_CREATED [] pozitie 5, punct 15, SUP-608710 x 45 la 99.00 RON = 4455.00 RON
+[Information] Decis SKU-421610 (C, CC-8569): ORDER_CREATED [] pozitie 0, punct 1, SUP-666310 x 100 la 3.00 RON = 300.00 RON
+[Information] Decis SKU-450310 (C, CC-5500): ORDER_CREATED [] pozitie 8, punct 10, SUP-886610 x 52 la 2.00 RON = 104.00 RON
+[Information] Decis SKU-450313 (C, CC-5500): ORDER_CREATED [] pozitie 8, punct 10, SUP-886611 x 52 la 3.00 RON = 156.00 RON
+[Information] Decis SKU-596913 (C, CC-2649): MANUAL_REVIEW [BUDGET_EXCEEDED] pozitie 0, punct 1, SUP-742710 x 100 la 1.50 RON = 150.00 RON
+[Warning] Reincercare 2/3 dupa status 503 (1 s): POST https://apb.majordom.tech/r/bNYgefRdKtLXa4eg30x1Rw/purchase-orders
+[Information] Comanda PO-261116-002 pentru SUP-153610: {"supplier_id":"SUP-153610","lines":[{"sku":"SKU-838110","quantity":60},{"sku":"SKU-838111","quantity":60}]}
+[Information] Comanda PO-261116-003 pentru SUP-310810: {"supplier_id":"SUP-310810","lines":[{"sku":"SKU-473411","quantity":190},{"sku":"SKU-473412","quantity":160}]}
+[Information] Comanda PO-261116-004 pentru SUP-325912: {"supplier_id":"SUP-325912","lines":[{"sku":"SKU-202812","quantity":95}]}
+[Information] Comanda PO-261116-005 pentru SUP-325914: {"supplier_id":"SUP-325914","lines":[{"sku":"SKU-202810","quantity":95}]}
+[Information] Comanda PO-261116-006 pentru SUP-467510: {"supplier_id":"SUP-467510","lines":[{"sku":"SKU-500710","quantity":30},{"sku":"SKU-500711","quantity":17}]}
+[Information] Comanda PO-261116-007 pentru SUP-467511: {"supplier_id":"SUP-467511","lines":[{"sku":"SKU-500712","quantity":26}]}
+[Information] Comanda PO-261116-008 pentru SUP-587310: {"supplier_id":"SUP-587310","lines":[{"sku":"SKU-986110","quantity":108},{"sku":"SKU-986111","quantity":100}]}
+[Information] Comanda PO-261116-009 pentru SUP-587311: {"supplier_id":"SUP-587311","lines":[{"sku":"SKU-986112","quantity":36}]}
+[Information] Comanda PO-261116-010 pentru SUP-608710: {"supplier_id":"SUP-608710","lines":[{"sku":"SKU-412811","quantity":45},{"sku":"SKU-412813","quantity":45}]}
+[Information] Comanda PO-261116-011 pentru SUP-666310: {"supplier_id":"SUP-666310","lines":[{"sku":"SKU-421610","quantity":100},{"sku":"SKU-421612","quantity":100},{"sku":"SKU-421613","quantity":100}]}
+[Information] Comanda PO-261116-012 pentru SUP-742710: {"supplier_id":"SUP-742710","lines":[{"sku":"SKU-596912","quantity":100}]}
+[Information] Comanda PO-261116-013 pentru SUP-752611: {"supplier_id":"SUP-752611","lines":[{"sku":"SKU-486410","quantity":100}]}
+[Information] Comanda PO-261116-014 pentru SUP-752612: {"supplier_id":"SUP-752612","lines":[{"sku":"SKU-486411","quantity":100},{"sku":"SKU-486412","quantity":100}]}
+[Information] Comanda PO-261116-015 pentru SUP-862010: {"supplier_id":"SUP-862010","lines":[{"sku":"SKU-987010","quantity":180}]}
+[Information] Comanda PO-261116-016 pentru SUP-886610: {"supplier_id":"SUP-886610","lines":[{"sku":"SKU-450310","quantity":52},{"sku":"SKU-450311","quantity":52},{"sku":"SKU-450312","quantity":52}]}
+[Information] Comanda PO-261116-017 pentru SUP-886611: {"supplier_id":"SUP-886611","lines":[{"sku":"SKU-450313","quantity":52}]}
+[Warning] Reincercare 2/3 dupa status 500 (1 s): POST https://apb.majordom.tech/r/bNYgefRdKtLXa4eg30x1Rw/purchase-orders
+[Warning] Reincercare 3/3 dupa status 500 (1 s): POST https://apb.majordom.tech/r/bNYgefRdKtLXa4eg30x1Rw/purchase-orders
+[Warning] Apel esuat dupa 3 incercari (ultimul status 500): POST https://apb.majordom.tech/r/bNYgefRdKtLXa4eg30x1Rw/purchase-orders
+[Warning] C-R12: comanda pentru SUP-967210 a primit 500 la toate cele 3 incercari; articolele ei devin MANUAL_REVIEW PO_CREATION_FAILED
+[Information] Comanda PO-261116-018 pentru SUP-967211: {"supplier_id":"SUP-967211","lines":[{"sku":"SKU-372812","quantity":40}]}
+[Information] Articol SKU-202810: ORDER_CREATED [] PO-261116-005 (decizie inregistrata, status 201)
+[Information] Articol SKU-372810: MANUAL_REVIEW [PO_CREATION_FAILED] (decizie inregistrata, status 201)
+[Information] Articol SKU-412810: MANUAL_REVIEW [PRICE_INCREASE_REVIEW] (decizie inregistrata, status 201)
+[Information] Articol SKU-421612: ORDER_CREATED [] PO-261116-011 (decizie inregistrata, status 201)
+[Information] Articol SKU-450312: ORDER_CREATED [] PO-261116-016 (decizie inregistrata, status 201)
+[Information] Articol SKU-596910: MANUAL_REVIEW [NO_ELIGIBLE_SUPPLIER] (decizie inregistrata, status 201)
+[Information] Articol SKU-596911: MANUAL_REVIEW [PRICE_INCREASE_REVIEW, BUDGET_EXCEEDED] (decizie inregistrata, status 201)
+[Information] Articol SKU-596914: NO_ACTION [ITEM_DISCONTINUED] (decizie inregistrata, status 201)
+[Information] Articol SKU-202811: MANUAL_REVIEW [NO_ELIGIBLE_SUPPLIER] (decizie inregistrata, status 201)
+[Information] Articol SKU-372811: MANUAL_REVIEW [PO_CREATION_FAILED] (decizie inregistrata, status 201)
+[Information] Articol SKU-372812: ORDER_CREATED [] PO-261116-018 (decizie inregistrata, status 201)
+[Information] Articol SKU-412811: ORDER_CREATED [] PO-261116-010 (decizie inregistrata, status 201)
+[Information] Articol SKU-412812: MANUAL_REVIEW [PRICE_INCREASE_REVIEW] (decizie inregistrata, status 201)
+[Information] Articol SKU-421611: MANUAL_REVIEW [BUDGET_EXCEEDED] (decizie inregistrata, status 201)
+[Information] Articol SKU-421613: ORDER_CREATED [] PO-261116-011 (decizie inregistrata, status 201)
+[Information] Articol SKU-450311: ORDER_CREATED [] PO-261116-016 (decizie inregistrata, status 201)
+[Information] Articol SKU-450314: NO_ACTION [ABOVE_REORDER_POINT] (decizie inregistrata, status 201)
+[Information] Articol SKU-473410: NO_ACTION [ABOVE_REORDER_POINT] (decizie inregistrata, status 201)
+[Information] Articol SKU-473411: ORDER_CREATED [] PO-261116-003 (decizie inregistrata, status 201)
+[Information] Articol SKU-473412: ORDER_CREATED [] PO-261116-003 (decizie inregistrata, status 201)
+[Information] Articol SKU-473413: NO_ACTION [ABOVE_REORDER_POINT] (decizie inregistrata, status 201)
+[Information] Articol SKU-486410: ORDER_CREATED [] PO-261116-013 (decizie inregistrata, status 201)
+[Information] Articol SKU-486411: ORDER_CREATED [] PO-261116-014 (decizie inregistrata, status 201)
+[Information] Articol SKU-486412: ORDER_CREATED [] PO-261116-014 (decizie inregistrata, status 201)
+[Information] Articol SKU-500710: ORDER_CREATED [] PO-261116-006 (decizie inregistrata, status 201)
+[Information] Articol SKU-500711: ORDER_CREATED [] PO-261116-006 (decizie inregistrata, status 201)
+[Information] Articol SKU-500712: ORDER_CREATED [] PO-261116-007 (decizie inregistrata, status 201)
+[Information] Articol SKU-500713: MANUAL_REVIEW [NO_ELIGIBLE_SUPPLIER] (decizie inregistrata, status 201)
+[Information] Articol SKU-596912: ORDER_CREATED [] PO-261116-012 (decizie inregistrata, status 201)
+[Warning] Reincercare 2/3 dupa status 503 (1 s): POST https://apb.majordom.tech/r/bNYgefRdKtLXa4eg30x1Rw/replenishment-decisions
+[Information] Articol SKU-838110: ORDER_CREATED [] PO-261116-002 (decizie inregistrata, status 201)
+[Information] Articol SKU-838111: ORDER_CREATED [] PO-261116-002 (decizie inregistrata, status 201)
+[Information] Articol SKU-838112: MANUAL_REVIEW [NO_ELIGIBLE_SUPPLIER] (decizie inregistrata, status 201)
+[Information] Articol SKU-986110: ORDER_CREATED [] PO-261116-008 (decizie inregistrata, status 201)
+[Information] Articol SKU-986111: ORDER_CREATED [] PO-261116-008 (decizie inregistrata, status 201)
+[Information] Articol SKU-986112: ORDER_CREATED [] PO-261116-009 (decizie inregistrata, status 201)
+[Information] Articol SKU-987010: ORDER_CREATED [] PO-261116-015 (decizie inregistrata, status 201)
+[Information] Articol SKU-987011: NO_ACTION [ABOVE_REORDER_POINT] (decizie inregistrata, status 201)
+[Information] Articol SKU-987012: NO_ACTION [ITEM_DISCONTINUED] (decizie inregistrata, status 201)
+[Information] Articol SKU-202812: ORDER_CREATED [] PO-261116-004 (decizie inregistrata, status 201)
+[Information] Articol SKU-412813: ORDER_CREATED [] PO-261116-010 (decizie inregistrata, status 201)
+[Information] Articol SKU-421610: ORDER_CREATED [] PO-261116-011 (decizie inregistrata, status 201)
+[Information] Articol SKU-450310: ORDER_CREATED [] PO-261116-016 (decizie inregistrata, status 201)
+[Information] Articol SKU-450313: ORDER_CREATED [] PO-261116-017 (decizie inregistrata, status 201)
+[Information] Articol SKU-596913: MANUAL_REVIEW [BUDGET_EXCEEDED] (decizie inregistrata, status 201)
+[Warning] Reincercare dupa 429 (asteptarea 1/10, 1 s): POST https://apb.majordom.tech/r/bNYgefRdKtLXa4eg30x1Rw/notifications
+[Information] Notificare PO-261116-002:po_created trimisa: {"template":"po_created","recipient_role":"SUPPLIER","recipient":"siret.industrial.sa@example.com","po_number":"PO-261116-002"}
+[Information] Notificare PO-261116-003:po_created trimisa: {"template":"po_created","recipient_role":"SUPPLIER","recipient":"codrii.transport.sa@example.com","po_number":"PO-261116-003"}
+[Information] Notificare PO-261116-004:po_created trimisa: {"template":"po_created","recipient_role":"SUPPLIER","recipient":"bradet.tehnic.srl@example.com","po_number":"PO-261116-004"}
+[Information] Notificare PO-261116-005:po_created trimisa: {"template":"po_created","recipient_role":"SUPPLIER","recipient":"teiul.comert.sa@example.com","po_number":"PO-261116-005"}
+[Information] Notificare PO-261116-006:po_created trimisa: {"template":"po_created","recipient_role":"SUPPLIER","recipient":"mures.agro.sa@example.com","po_number":"PO-261116-006"}
+[Information] Notificare PO-261116-007:po_created trimisa: {"template":"po_created","recipient_role":"SUPPLIER","recipient":"orizont.logistica.srl@example.com","po_number":"PO-261116-007"}
+[Information] Notificare PO-261116-008:po_created trimisa: {"template":"po_created","recipient_role":"SUPPLIER","recipient":"orizont.consulting.srl@example.com","po_number":"PO-261116-008"}
+[Information] Notificare PO-261116-009:po_created trimisa: {"template":"po_created","recipient_role":"SUPPLIER","recipient":"orizont.ambalaje.srl@example.com","po_number":"PO-261116-009"}
+[Information] Notificare PO-261116-010:po_created trimisa: {"template":"po_created","recipient_role":"SUPPLIER","recipient":"tara.verde.servicii.srl@example.com","po_number":"PO-261116-010"}
+[Information] Notificare PO-261116-011:po_created trimisa: {"template":"po_created","recipient_role":"SUPPLIER","recipient":"orizont.software.srl@example.com","po_number":"PO-261116-011"}
+[Information] Notificare PO-261116-012:po_created trimisa: {"template":"po_created","recipient_role":"SUPPLIER","recipient":"ceahlau.transport.srl@example.com","po_number":"PO-261116-012"}
+[Information] Notificare PO-261116-013:po_created trimisa: {"template":"po_created","recipient_role":"SUPPLIER","recipient":"meridian.distributie.srl@example.com","po_number":"PO-261116-013"}
+[Information] Notificare PO-261116-014:po_created trimisa: {"template":"po_created","recipient_role":"SUPPLIER","recipient":"codrii.distributie.sa@example.com","po_number":"PO-261116-014"}
+[Information] Notificare PO-261116-015:po_created trimisa: {"template":"po_created","recipient_role":"SUPPLIER","recipient":"carpatica.constructii.srl@example.com","po_number":"PO-261116-015"}
+[Information] Notificare PO-261116-016:po_created trimisa: {"template":"po_created","recipient_role":"SUPPLIER","recipient":"carpatica.transport.sa@example.com","po_number":"PO-261116-016"}
+[Information] Notificare PO-261116-017:po_created trimisa: {"template":"po_created","recipient_role":"SUPPLIER","recipient":"nordic.echipamente.srl@example.com","po_number":"PO-261116-017"}
+[Information] Notificare PO-261116-018:po_created trimisa: {"template":"po_created","recipient_role":"SUPPLIER","recipient":"bradet.echipamente.srl@example.com","po_number":"PO-261116-018"}
+[Information] Notificare SKU-372810:replenishment_review trimisa: {"template":"replenishment_review","recipient_role":"PROCUREMENT_MANAGER","recipient":"achizitii@example.com","sku":"SKU-372810"}
+[Information] Notificare SKU-412810:replenishment_review trimisa: {"template":"replenishment_review","recipient_role":"PROCUREMENT_MANAGER","recipient":"achizitii@example.com","sku":"SKU-412810"}
+[Information] Notificare SKU-596910:replenishment_review trimisa: {"template":"replenishment_review","recipient_role":"PROCUREMENT_MANAGER","recipient":"achizitii@example.com","sku":"SKU-596910"}
+[Information] Notificare SKU-596911:replenishment_review trimisa: {"template":"replenishment_review","recipient_role":"PROCUREMENT_MANAGER","recipient":"achizitii@example.com","sku":"SKU-596911"}
+[Information] Notificare SKU-202811:replenishment_review trimisa: {"template":"replenishment_review","recipient_role":"PROCUREMENT_MANAGER","recipient":"achizitii@example.com","sku":"SKU-202811"}
+[Information] Notificare SKU-372811:replenishment_review trimisa: {"template":"replenishment_review","recipient_role":"PROCUREMENT_MANAGER","recipient":"achizitii@example.com","sku":"SKU-372811"}
+[Information] Notificare SKU-412812:replenishment_review trimisa: {"template":"replenishment_review","recipient_role":"PROCUREMENT_MANAGER","recipient":"achizitii@example.com","sku":"SKU-412812"}
+[Information] Notificare SKU-421611:replenishment_review trimisa: {"template":"replenishment_review","recipient_role":"PROCUREMENT_MANAGER","recipient":"achizitii@example.com","sku":"SKU-421611"}
+[Information] Notificare SKU-500713:replenishment_review trimisa: {"template":"replenishment_review","recipient_role":"PROCUREMENT_MANAGER","recipient":"achizitii@example.com","sku":"SKU-500713"}
+[Warning] Reincercare 2/3 dupa status 500 (1 s): POST https://apb.majordom.tech/r/bNYgefRdKtLXa4eg30x1Rw/notifications
+[Information] Notificare SKU-838112:replenishment_review trimisa: {"template":"replenishment_review","recipient_role":"PROCUREMENT_MANAGER","recipient":"achizitii@example.com","sku":"SKU-838112"}
+[Information] Notificare SKU-596913:replenishment_review trimisa: {"template":"replenishment_review","recipient_role":"PROCUREMENT_MANAGER","recipient":"achizitii@example.com","sku":"SKU-596913"}
+[Information] Notificare SKU-372810:stockout_risk trimisa: {"template":"stockout_risk","recipient_role":"WAREHOUSE_MANAGER","recipient":"depozit@example.com","sku":"SKU-372810"}
+[Information] Notificare SKU-412810:stockout_risk trimisa: {"template":"stockout_risk","recipient_role":"WAREHOUSE_MANAGER","recipient":"depozit@example.com","sku":"SKU-412810"}
+[Information] Notificare SKU-596910:stockout_risk trimisa: {"template":"stockout_risk","recipient_role":"WAREHOUSE_MANAGER","recipient":"depozit@example.com","sku":"SKU-596910"}
+[Information] Notificare SKU-596911:stockout_risk trimisa: {"template":"stockout_risk","recipient_role":"WAREHOUSE_MANAGER","recipient":"depozit@example.com","sku":"SKU-596911"}
+[Information] Raport trimis (44 articole): {"accepted":true}
+[Information] Gata: 27 ORDER_CREATED, 6 NO_ACTION, 11 MANUAL_REVIEW; 17 comenzi create
+[Information] SablonFaza2CS execution ended in: 00:00:19
+{
+  "Result": "Success",
+  "Code": "Run",
+  "Data": {
+    "output": "{}",
+    "hasErrors": false,
+    "errorMessage": null,
+    "profiling": null,
+    "debugState": null,
+    "debugDetails": null,
+    "errorScope": null,
+    "robotRefusal": null
+  }
+}
+The solution exited with code 0 after 21.2s.
+Run run_d915496ab4a232a3  project C  suite public  seed 1  business date 2026-11-16
+TOTAL 12.00 / 12.00  (100.0%)
+
+Category           Score     Max  Scenarios
+rules               8.00    8.00          8
+combined            1.00    1.00          1
+variations          1.00    1.00          1
+robustness          2.00    2.00          2
+
+Scenario  Category           Score     Max  Title
+C-P01     rules               1.00    1.00  The reorder point decides; discontinued items are never ordered
+C-P02     rules               1.00    1.00  Order quantity from pack size, minimum order quantity and price tiers
+C-P03     rules               1.00    1.00  Open purchase orders, the horizon and an order left by an earlier run
+C-P04     rules               1.00    1.00  Only eligible offers compete
+C-P05     rules               1.00    1.00  Cheapest total in RON, then lead time, then on-time rate
+C-P06     rules               1.00    1.00  Price increase review
+C-P07     rules               1.00    1.00  Budget per cost center, consumed in canonical order
+C-P08     rules               1.00    1.00  One purchase order per supplier, lines sorted by sku
+C-P09     variations          1.00    1.00  Missing records, negative positions and offer windows
+C-P10     combined            1.00    1.00  Outcome precedence and the notification matrix
+C-P11     robustness          1.00    1.00  Transient failures are retried without duplicates
+C-P12     robustness          1.00    1.00  A purchase order that cannot be created

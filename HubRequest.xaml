@@ -21,6 +21,7 @@ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
         <x:Property Name="out_Json" Type="OutArgument(jn:JToken)" />
         <x:Property Name="out_Failed" Type="OutArgument(x:Boolean)" />
         <x:Property Name="out_FilePath" Type="OutArgument(x:String)" />
+        <x:Property Name="out_Only500" Type="OutArgument(x:Boolean)" />
     </x:Members>
     <TextExpression.NamespacesForImplementation>
         <sco:Collection x:TypeArguments="x:String">
@@ -72,6 +73,7 @@ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
             <Variable x:TypeArguments="x:Boolean" Name="failed" Default="False" />
             <Variable x:TypeArguments="x:String" Name="filePath" Default="" />
             <Variable x:TypeArguments="x:String" Name="downloadFolder" />
+            <Variable x:TypeArguments="x:Boolean" Name="only500" Default="True" />
         </Sequence.Variables>
         <Assign DisplayName="Folderul pentru PDF-uri: temp, nu proiectul" sap2010:WorkflowViewState.IdRef="Assign_18">
             <Assign.To>
@@ -271,6 +273,18 @@ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
                             </Catch>
                         </TryCatch.Catches>
                     </TryCatch>
+                    <Assign DisplayName="Toate incercarile au fost 500? (429 nu conteaza)" sap2010:WorkflowViewState.IdRef="Assign_22">
+                        <Assign.To>
+                            <OutArgument x:TypeArguments="x:Boolean">
+                                <CSharpReference x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpReference`1_24">only500</CSharpReference>
+                            </OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                            <InArgument x:TypeArguments="x:Boolean">
+                                <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_37">only500 &amp;&amp; (status == 500 || status == 429)</CSharpValue>
+                            </InArgument>
+                        </Assign.Value>
+                    </Assign>
                     <If DisplayName="429?" sap2010:WorkflowViewState.IdRef="If_2">
                         <If.Condition>
                             <InArgument x:TypeArguments="x:Boolean">
@@ -519,6 +533,18 @@ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
             <Assign.Value>
                 <InArgument x:TypeArguments="x:Boolean">
                     <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_34">failed</CSharpValue>
+                </InArgument>
+            </Assign.Value>
+        </Assign>
+        <Assign DisplayName="out_Only500: esec doar din 500 (C-R12)" sap2010:WorkflowViewState.IdRef="Assign_23">
+            <Assign.To>
+                <OutArgument x:TypeArguments="x:Boolean">
+                    <CSharpReference x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpReference`1_25">out_Only500</CSharpReference>
+                </OutArgument>
+            </Assign.To>
+            <Assign.Value>
+                <InArgument x:TypeArguments="x:Boolean">
+                    <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_38">failed &amp;&amp; only500 &amp;&amp; status == 500</CSharpValue>
                 </InArgument>
             </Assign.Value>
         </Assign>

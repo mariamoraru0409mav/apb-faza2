@@ -1,0 +1,281 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="CreatePurchaseOrders" sap2010:ExpressionActivityEditor.ExpressionActivityEditor="C#" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1"
+xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities"
+xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json"
+xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib"
+xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation"
+xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation"
+xmlns:sc="clr-namespace:System.Collections;assembly=System.Private.CoreLib"
+xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib"
+xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib"
+xmlns:uasa="clr-namespace:UiPath.Activities.System.Arrays;assembly=UiPath.System.Activities"
+xmlns:ui="http://schemas.uipath.com/workflow/activities"
+xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_Decisions" Type="InArgument(njl:JArray)" />
+    <x:Property Name="in_BaseUrl" Type="InArgument(x:String)" />
+    <x:Property Name="in_RunId" Type="InArgument(x:String)" />
+    <x:Property Name="out_PurchaseOrders" Type="OutArgument(njl:JArray)" />
+  </x:Members>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.CSharp</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Pasul 5: o comanda pe furnizor (C-R10, C-R12)" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="njl:JArray" Name="purchaseOrders">
+        <Variable.Default>
+          <CSharpValue x:TypeArguments="njl:JArray" sap2010:WorkflowViewState.IdRef="CSharpValue`1_1">new JArray()</CSharpValue>
+        </Variable.Default>
+      </Variable>
+    </Sequence.Variables>
+    <ui:ForEach x:TypeArguments="x:String" DisplayName="Pentru fiecare furnizor cu articole ORDER_CREATED" sap2010:WorkflowViewState.IdRef="ForEach`1_1">
+      <ui:ForEach.Values>
+        <InArgument x:TypeArguments="sc:IEnumerable">
+          <CSharpValue x:TypeArguments="sc:IEnumerable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_2">in_Decisions.Where(d =&gt; d.Value&lt;string&gt;("outcome") == "ORDER_CREATED").Select(d =&gt; d.Value&lt;string&gt;("supplier_id")).Distinct().OrderBy(id =&gt; id, StringComparer.Ordinal).ToList()</CSharpValue>
+        </InArgument>
+      </ui:ForEach.Values>
+      <ui:ForEach.Body>
+        <ActivityAction x:TypeArguments="x:String">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:String" Name="supplierId" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Body" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <Sequence.Variables>
+              <Variable x:TypeArguments="x:String" Name="requestBody" />
+              <Variable x:TypeArguments="x:Int32" Name="status" />
+              <Variable x:TypeArguments="x:String" Name="responseBody" />
+              <Variable x:TypeArguments="njl:JToken" Name="json" />
+              <Variable x:TypeArguments="x:Boolean" Name="only500" />
+              <Variable x:TypeArguments="x:String" Name="poNumber" />
+            </Sequence.Variables>
+            <Assign DisplayName="Corpul comenzii: liniile furnizorului, sortate dupa sku" sap2010:WorkflowViewState.IdRef="Assign_1">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">
+                  <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_1">requestBody</CSharpReference>
+                </OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">
+                  <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_3">new JObject(new JProperty("supplier_id", supplierId), new JProperty("lines", new JArray(in_Decisions.Where(d =&gt; d.Value&lt;string&gt;("outcome") == "ORDER_CREATED" &amp;&amp; d.Value&lt;string&gt;("supplier_id") == supplierId).OrderBy(d =&gt; d.Value&lt;string&gt;("sku"), StringComparer.Ordinal).Select(d =&gt; new JObject(new JProperty("sku", d.Value&lt;string&gt;("sku")), new JProperty("quantity", d.Value&lt;int&gt;("quantity"))))))).ToString(Formatting.None)</CSharpValue>
+                </InArgument>
+              </Assign.Value>
+            </Assign>
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="POST /purchase-orders, cheia {supplier_id}:po" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="HubRequest.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <InArgument x:TypeArguments="x:String" x:Key="in_Method">POST</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_Url">
+                  <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_4">in_BaseUrl + "/purchase-orders"</CSharpValue>
+                </InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_Body">
+                  <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_5">requestBody</CSharpValue>
+                </InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_IdempotencyKey">
+                  <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_6">supplierId + ":po"</CSharpValue>
+                </InArgument>
+                <OutArgument x:TypeArguments="x:Int32" x:Key="out_StatusCode">
+                  <CSharpReference x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpReference`1_2">status</CSharpReference>
+                </OutArgument>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_Body">
+                  <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_3">responseBody</CSharpReference>
+                </OutArgument>
+                <OutArgument x:TypeArguments="njl:JToken" x:Key="out_Json">
+                  <CSharpReference x:TypeArguments="njl:JToken" sap2010:WorkflowViewState.IdRef="CSharpReference`1_4">json</CSharpReference>
+                </OutArgument>
+                <OutArgument x:TypeArguments="x:Boolean" x:Key="out_Only500">
+                  <CSharpReference x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpReference`1_5">only500</CSharpReference>
+                </OutArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+            </ui:InvokeWorkflowFile>
+            <If DisplayName="Comanda creata (201 sau replay)?" sap2010:WorkflowViewState.IdRef="If_1">
+              <If.Condition>
+                <InArgument x:TypeArguments="x:Boolean">
+                  <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_7">(status == 201 || status == 200) &amp;&amp; json != null &amp;&amp; json.Value&lt;string&gt;("po_number") != null</CSharpValue>
+                </InArgument>
+              </If.Condition>
+              <If.Then>
+                <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                  <Assign DisplayName="po_number din raspuns" sap2010:WorkflowViewState.IdRef="Assign_2">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">
+                        <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_6">poNumber</CSharpReference>
+                      </OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">
+                        <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_8">json.Value&lt;string&gt;("po_number")</CSharpValue>
+                      </InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <ui:LogMessage DisplayName="Log: comanda creata" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info">
+                    <ui:LogMessage.Message>
+                      <InArgument x:TypeArguments="x:Object">
+                        <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_9">"Comanda " + poNumber + " pentru " + supplierId + ": " + requestBody</CSharpValue>
+                      </InArgument>
+                    </ui:LogMessage.Message>
+                  </ui:LogMessage>
+                </Sequence>
+              </If.Then>
+              <If.Else>
+                <Sequence DisplayName="Else: comanda necreata" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                  <If DisplayName="C-R12: 500 la toate cele 3 incercari?" sap2010:WorkflowViewState.IdRef="If_2">
+                    <If.Condition>
+                      <InArgument x:TypeArguments="x:Boolean">
+                        <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_10">only500</CSharpValue>
+                      </InArgument>
+                    </If.Condition>
+                    <If.Then>
+                      <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                        <Assign DisplayName="Fara po_number: articolele devin PO_CREATION_FAILED" sap2010:WorkflowViewState.IdRef="Assign_3">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">
+                              <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_7">poNumber</CSharpReference>
+                            </OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">
+                              <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_11">(string)null</CSharpValue>
+                            </InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <ui:LogMessage DisplayName="Log: comanda imposibil de creat" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Warn">
+                          <ui:LogMessage.Message>
+                            <InArgument x:TypeArguments="x:Object">
+                              <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_12">"C-R12: comanda pentru " + supplierId + " a primit 500 la toate cele 3 incercari; articolele ei devin MANUAL_REVIEW PO_CREATION_FAILED"</CSharpValue>
+                            </InArgument>
+                          </ui:LogMessage.Message>
+                        </ui:LogMessage>
+                      </Sequence>
+                    </If.Then>
+                    <If.Else>
+                      <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                        <If DisplayName="422 IDEMPOTENCY_KEY_REUSED: o pornire anterioara a creat deja comanda?" sap2010:WorkflowViewState.IdRef="If_3">
+                          <If.Condition>
+                            <InArgument x:TypeArguments="x:Boolean">
+                              <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_13">status == 422 &amp;&amp; responseBody.Contains("IDEMPOTENCY_KEY_REUSED")</CSharpValue>
+                            </InArgument>
+                          </If.Condition>
+                          <If.Then>
+                            <Sequence DisplayName="Then: citeste comanda din hub" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                              <Sequence.Variables>
+                                <Variable x:TypeArguments="njl:JToken" Name="existing" />
+                              </Sequence.Variables>
+                              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="GET /purchase-orders?supplier_id=" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Steps\HubGet.xaml">
+                                <ui:InvokeWorkflowFile.Arguments>
+                                  <InArgument x:TypeArguments="x:String" x:Key="in_Url">
+                                    <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_14">in_BaseUrl + "/purchase-orders?supplier_id=" + Uri.EscapeDataString(supplierId)</CSharpValue>
+                                  </InArgument>
+                                  <OutArgument x:TypeArguments="njl:JToken" x:Key="out_Json">
+                                    <CSharpReference x:TypeArguments="njl:JToken" sap2010:WorkflowViewState.IdRef="CSharpReference`1_8">existing</CSharpReference>
+                                  </OutArgument>
+                                </ui:InvokeWorkflowFile.Arguments>
+                              </ui:InvokeWorkflowFile>
+                              <Assign DisplayName="po_number al comenzii acestei rulari" sap2010:WorkflowViewState.IdRef="Assign_4">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:String">
+                                    <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_9">poNumber</CSharpReference>
+                                  </OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:String">
+                                    <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_15">existing.Where(po =&gt; po.Value&lt;string&gt;("run_id") == in_RunId &amp;&amp; po.Value&lt;string&gt;("supplier_id") == supplierId).Select(po =&gt; po.Value&lt;string&gt;("po_number")).FirstOrDefault()</CSharpValue>
+                                  </InArgument>
+                                </Assign.Value>
+                              </Assign>
+                              <If DisplayName="Comanda gasita?" sap2010:WorkflowViewState.IdRef="If_4">
+                                <If.Condition>
+                                  <InArgument x:TypeArguments="x:Boolean">
+                                    <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_16">poNumber == null</CSharpValue>
+                                  </InArgument>
+                                </If.Condition>
+                                <If.Then>
+                                  <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                                    <Throw DisplayName="Opresc robotul: comanda nu e in hub" sap2010:WorkflowViewState.IdRef="Throw_1">
+                                      <Throw.Exception>
+                                        <InArgument x:TypeArguments="s:Exception">
+                                          <CSharpValue x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="CSharpValue`1_17">new Exception("POST /purchase-orders " + supplierId + ": IDEMPOTENCY_KEY_REUSED, dar comanda acestei rulari nu exista in hub. " + responseBody)</CSharpValue>
+                                        </InArgument>
+                                      </Throw.Exception>
+                                    </Throw>
+                                  </Sequence>
+                                </If.Then>
+                              </If>
+                              <ui:LogMessage DisplayName="Log: comanda citita din hub" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Warn">
+                                <ui:LogMessage.Message>
+                                  <InArgument x:TypeArguments="x:Object">
+                                    <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_18">"Comanda " + poNumber + " pentru " + supplierId + " exista deja (IDEMPOTENCY_KEY_REUSED); o folosesc"</CSharpValue>
+                                  </InArgument>
+                                </ui:LogMessage.Message>
+                              </ui:LogMessage>
+                            </Sequence>
+                          </If.Then>
+                          <If.Else>
+                            <Sequence DisplayName="Else: 503, timeout, 422 de validare sau alt status" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                              <Throw DisplayName="Opresc robotul: comanda poate exista deja sau e un bug" sap2010:WorkflowViewState.IdRef="Throw_2">
+                                <Throw.Exception>
+                                  <InArgument x:TypeArguments="s:Exception">
+                                    <CSharpValue x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="CSharpValue`1_19">new Exception("POST /purchase-orders " + supplierId + " a esuat (status " + status.ToString() + "); nu mai trimit nicio scriere. " + responseBody)</CSharpValue>
+                                  </InArgument>
+                                </Throw.Exception>
+                              </Throw>
+                            </Sequence>
+                          </If.Else>
+                        </If>
+                      </Sequence>
+                    </If.Else>
+                  </If>
+                </Sequence>
+              </If.Else>
+            </If>
+            <uasa:AppendItemToList x:TypeArguments="njl:JToken" DisplayName="Retine po_number al furnizorului (null la C-R12)" sap2010:WorkflowViewState.IdRef="AppendItemToList`1_1">
+              <uasa:AppendItemToList.List>
+                <InArgument x:TypeArguments="scg:IList(njl:JToken)">
+                  <CSharpValue x:TypeArguments="scg:IList(njl:JToken)" sap2010:WorkflowViewState.IdRef="CSharpValue`1_20">purchaseOrders</CSharpValue>
+                </InArgument>
+              </uasa:AppendItemToList.List>
+              <uasa:AppendItemToList.ItemToAppend>
+                <InArgument x:TypeArguments="njl:JToken">
+                  <CSharpValue x:TypeArguments="njl:JToken" sap2010:WorkflowViewState.IdRef="CSharpValue`1_21">new JObject(new JProperty("supplier_id", supplierId), new JProperty("po_number", poNumber))</CSharpValue>
+                </InArgument>
+              </uasa:AppendItemToList.ItemToAppend>
+            </uasa:AppendItemToList>
+          </Sequence>
+        </ActivityAction>
+      </ui:ForEach.Body>
+    </ui:ForEach>
+    <Assign DisplayName="Intoarce comenzile" sap2010:WorkflowViewState.IdRef="Assign_5">
+      <Assign.To>
+        <OutArgument x:TypeArguments="njl:JArray">
+          <CSharpReference x:TypeArguments="njl:JArray" sap2010:WorkflowViewState.IdRef="CSharpReference`1_10">out_PurchaseOrders</CSharpReference>
+        </OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="njl:JArray">
+          <CSharpValue x:TypeArguments="njl:JArray" sap2010:WorkflowViewState.IdRef="CSharpValue`1_22">purchaseOrders</CSharpValue>
+        </InArgument>
+      </Assign.Value>
+    </Assign>
+  </Sequence>
+</Activity>

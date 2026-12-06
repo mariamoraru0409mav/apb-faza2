@@ -1,0 +1,162 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="SendNotifications" sap2010:ExpressionActivityEditor.ExpressionActivityEditor="C#" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1"
+xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities"
+xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json"
+xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib"
+xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation"
+xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation"
+xmlns:sc="clr-namespace:System.Collections;assembly=System.Private.CoreLib"
+xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib"
+xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib"
+xmlns:ui="http://schemas.uipath.com/workflow/activities"
+xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_FinalDecisions" Type="InArgument(njl:JArray)" />
+    <x:Property Name="in_PurchaseOrders" Type="InArgument(njl:JArray)" />
+    <x:Property Name="in_Items" Type="InArgument(njl:JToken)" />
+    <x:Property Name="in_Suppliers" Type="InArgument(njl:JToken)" />
+    <x:Property Name="in_Config" Type="InArgument(njl:JToken)" />
+    <x:Property Name="in_BaseUrl" Type="InArgument(x:String)" />
+  </x:Members>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.CSharp</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Pasul 7: notificarile (C-R14)" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="njl:JArray" Name="notifications" />
+    </Sequence.Variables>
+    <Assign DisplayName="po_created pe comanda; replenishment_review pe MANUAL_REVIEW; stockout_risk pe MANUAL_REVIEW cu criticitate A" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="njl:JArray">
+          <CSharpReference x:TypeArguments="njl:JArray" sap2010:WorkflowViewState.IdRef="CSharpReference`1_1">notifications</CSharpReference>
+        </OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="njl:JArray">
+          <CSharpValue x:TypeArguments="njl:JArray" sap2010:WorkflowViewState.IdRef="CSharpValue`1_1">new JArray(
+in_PurchaseOrders.Where(p =&gt; p.Value&lt;string&gt;("po_number") != null).Select(p =&gt; new JObject(new JProperty("key", p.Value&lt;string&gt;("po_number") + ":po_created"), new JProperty("body", new JObject(new JProperty("template", "po_created"), new JProperty("recipient_role", "SUPPLIER"), new JProperty("recipient", in_Suppliers.First(s =&gt; s.Value&lt;string&gt;("supplier_id") == p.Value&lt;string&gt;("supplier_id")).Value&lt;string&gt;("email")), new JProperty("po_number", p.Value&lt;string&gt;("po_number"))))))
+.Concat(in_FinalDecisions.Where(d =&gt; d.Value&lt;string&gt;("outcome") == "MANUAL_REVIEW").Select(d =&gt; new JObject(new JProperty("key", d.Value&lt;string&gt;("sku") + ":replenishment_review"), new JProperty("body", new JObject(new JProperty("template", "replenishment_review"), new JProperty("recipient_role", "PROCUREMENT_MANAGER"), new JProperty("recipient", in_Config["notification_recipients"].Value&lt;string&gt;("PROCUREMENT_MANAGER")), new JProperty("sku", d.Value&lt;string&gt;("sku")))))))
+.Concat(in_FinalDecisions.Where(d =&gt; d.Value&lt;string&gt;("outcome") == "MANUAL_REVIEW" &amp;&amp; in_Items.First(i =&gt; i.Value&lt;string&gt;("sku") == d.Value&lt;string&gt;("sku")).Value&lt;string&gt;("criticality") == "A").Select(d =&gt; new JObject(new JProperty("key", d.Value&lt;string&gt;("sku") + ":stockout_risk"), new JProperty("body", new JObject(new JProperty("template", "stockout_risk"), new JProperty("recipient_role", "WAREHOUSE_MANAGER"), new JProperty("recipient", in_Config["notification_recipients"].Value&lt;string&gt;("WAREHOUSE_MANAGER")), new JProperty("sku", d.Value&lt;string&gt;("sku"))))))))</CSharpValue>
+        </InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:ForEach x:TypeArguments="njl:JToken" DisplayName="Trimite fiecare notificare o singura data" sap2010:WorkflowViewState.IdRef="ForEach`1_1">
+      <ui:ForEach.Values>
+        <InArgument x:TypeArguments="sc:IEnumerable">
+          <CSharpValue x:TypeArguments="sc:IEnumerable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_2">notifications</CSharpValue>
+        </InArgument>
+      </ui:ForEach.Values>
+      <ui:ForEach.Body>
+        <ActivityAction x:TypeArguments="njl:JToken">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="njl:JToken" Name="notification" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Body" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <Sequence.Variables>
+              <Variable x:TypeArguments="x:Int32" Name="status" />
+              <Variable x:TypeArguments="x:String" Name="responseBody" />
+              <Variable x:TypeArguments="x:Boolean" Name="only500" />
+            </Sequence.Variables>
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="POST /notifications" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="HubRequest.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <InArgument x:TypeArguments="x:String" x:Key="in_Method">POST</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_Url">
+                  <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_3">in_BaseUrl + "/notifications"</CSharpValue>
+                </InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_Body">
+                  <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_4">notification["body"].ToString(Formatting.None)</CSharpValue>
+                </InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_IdempotencyKey">
+                  <CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_5">notification.Value&lt;string&gt;("key")</CSharpValue>
+                </InArgument>
+                <OutArgument x:TypeArguments="x:Int32" x:Key="out_StatusCode">
+                  <CSharpReference x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpReference`1_2">status</CSharpReference>
+                </OutArgument>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_Body">
+                  <CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_3">responseBody</CSharpReference>
+                </OutArgument>
+                <OutArgument x:TypeArguments="x:Boolean" x:Key="out_Only500">
+                  <CSharpReference x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpReference`1_4">only500</CSharpReference>
+                </OutArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+            </ui:InvokeWorkflowFile>
+            <If DisplayName="Notificare trimisa?" sap2010:WorkflowViewState.IdRef="If_1">
+              <If.Condition>
+                <InArgument x:TypeArguments="x:Boolean">
+                  <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_6">status == 201 || status == 200</CSharpValue>
+                </InArgument>
+              </If.Condition>
+              <If.Then>
+                <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                  <ui:LogMessage DisplayName="Log: notificare trimisa" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info">
+                    <ui:LogMessage.Message>
+                      <InArgument x:TypeArguments="x:Object">
+                        <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_7">"Notificare " + notification.Value&lt;string&gt;("key") + " trimisa: " + notification["body"].ToString(Formatting.None)</CSharpValue>
+                      </InArgument>
+                    </ui:LogMessage.Message>
+                  </ui:LogMessage>
+                </Sequence>
+              </If.Then>
+              <If.Else>
+                <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                  <If DisplayName="500 la toate cele 3 incercari sau trimisa deja?" sap2010:WorkflowViewState.IdRef="If_2">
+                    <If.Condition>
+                      <InArgument x:TypeArguments="x:Boolean">
+                        <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_8">only500 || (status == 422 &amp;&amp; responseBody.Contains("IDEMPOTENCY_KEY_REUSED"))</CSharpValue>
+                      </InArgument>
+                    </If.Condition>
+                    <If.Then>
+                      <Sequence DisplayName="Then: sar notificarea si continui" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                        <ui:LogMessage DisplayName="Log: notificare sarita" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Warn">
+                          <ui:LogMessage.Message>
+                            <InArgument x:TypeArguments="x:Object">
+                              <CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_9">"Notificare " + notification.Value&lt;string&gt;("key") + " sarita (" + (only500 ? "500 la toate cele 3 incercari" : "inregistrata deja, IDEMPOTENCY_KEY_REUSED") + "): " + notification["body"].ToString(Formatting.None)</CSharpValue>
+                            </InArgument>
+                          </ui:LogMessage.Message>
+                        </ui:LogMessage>
+                      </Sequence>
+                    </If.Then>
+                    <If.Else>
+                      <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                        <Throw DisplayName="Opresc robotul: notificare esuata" sap2010:WorkflowViewState.IdRef="Throw_1">
+                          <Throw.Exception>
+                            <InArgument x:TypeArguments="s:Exception">
+                              <CSharpValue x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="CSharpValue`1_10">new Exception("POST /notifications " + notification.Value&lt;string&gt;("key") + " a esuat (status " + status.ToString() + "). " + responseBody)</CSharpValue>
+                            </InArgument>
+                          </Throw.Exception>
+                        </Throw>
+                      </Sequence>
+                    </If.Else>
+                  </If>
+                </Sequence>
+              </If.Else>
+            </If>
+          </Sequence>
+        </ActivityAction>
+      </ui:ForEach.Body>
+    </ui:ForEach>
+  </Sequence>
+</Activity>

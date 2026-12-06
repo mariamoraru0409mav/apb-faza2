@@ -1,0 +1,47 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="R08_PriceIncrease" sap2010:ExpressionActivityEditor.ExpressionActivityEditor="C#" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1"
+xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities"
+xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib"
+xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation"
+xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation"
+xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib"
+xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_UnitPrice" Type="InArgument(x:String)" />
+    <x:Property Name="in_Rate" Type="InArgument(x:Decimal)" />
+    <x:Property Name="in_LastPurchasePriceRon" Type="InArgument(x:String)" />
+    <x:Property Name="in_PriceIncreaseReviewPct" Type="InArgument(x:String)" />
+    <x:Property Name="out_Review" Type="OutArgument(x:Boolean)" />
+  </x:Members>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.Linq</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.CSharp</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="C-R08: scumpire mare?" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Assign DisplayName="unit_price x rate &gt; ultimul pret x (1 + pct / 100), exact, fara rotunjire" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">
+          <CSharpReference x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpReference`1_1">out_Review</CSharpReference>
+        </OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">
+          <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_1">!string.IsNullOrEmpty(in_LastPurchasePriceRon) &amp;&amp; decimal.Parse(in_UnitPrice, CultureInfo.InvariantCulture) * in_Rate &gt; decimal.Parse(in_LastPurchasePriceRon, CultureInfo.InvariantCulture) * (1m + decimal.Parse(in_PriceIncreaseReviewPct, CultureInfo.InvariantCulture) / 100m)</CSharpValue>
+        </InArgument>
+      </Assign.Value>
+    </Assign>
+  </Sequence>
+</Activity>
